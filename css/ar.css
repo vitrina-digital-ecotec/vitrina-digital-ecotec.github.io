@@ -224,7 +224,20 @@ model-viewer[ar-status="object-placed"] .cine-modos { top: 64px; }
   min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
   background: #fff; color: var(--azul); font: 700 13px var(--texto); box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
 }
-.cine-360-cuerpo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; }
+.cine-360-cuerpo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; transition: opacity .25s, visibility .25s; }
+/* Botón «Ocultar todo»: deja solo el video y este botón (para ver mejor en horizontal) */
+.cine-360-ocultar {
+  min-height: 48px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: rgba(255, 255, 255, .92); color: var(--azul); font: 700 13px var(--texto); box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+.cine-360-aviso, .cine-360-salir { transition: opacity .25s, visibility .25s; }
+.cine-360.limpio .cine-360-aviso,
+.cine-360.limpio .cine-360-salir,
+.cine-360.limpio .cine-360-cuerpo { visibility: hidden; opacity: 0; pointer-events: none; }
+.cine-360.limpio .cine-360-ocultar {
+  background: rgba(8, 27, 58, .45); color: #fff; box-shadow: none;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
 .cine-360 .cine { position: static; }
 .cine-360 #cine-completo-abrir { display: none; }
 

@@ -292,7 +292,22 @@ export async function iniciarCine(visor, proyecto) {
     }
   }
 
+  // «Ocultar todo»: esconde el aviso, el botón de salir, la letra y los controles,
+  // y deja solo el video y este botón para volver a mostrarlos.
+  const botonOcultar360 = $('cine-360-ocultar');
+  function ponerLimpio360(limpio) {
+    $('cine-360').classList.toggle('limpio', limpio);
+    botonOcultar360.setAttribute('aria-pressed', String(limpio));
+    botonOcultar360.setAttribute('aria-label', limpio ? 'Mostrar los controles' : 'Ocultar todo para ver solo el video');
+    botonOcultar360.querySelector('.cine-360-ocultar-texto').textContent = limpio ? 'Mostrar' : 'Ocultar todo';
+  }
+  botonOcultar360.addEventListener('click', () => {
+    const limpio = !$('cine-360').classList.contains('limpio');
+    ponerLimpio360(limpio);
+  });
+
   function cerrar360() {
+    ponerLimpio360(false);
     escena360?.destruir();
     escena360 = null;
     lugarCine.append(cine);
